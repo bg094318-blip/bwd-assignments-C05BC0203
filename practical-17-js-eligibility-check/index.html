@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Practical 17 - Eligibility</title></head>
+<body>
+  <input id="age" type="number" placeholder="Age" value="19">
+  <input id="att" type="number" placeholder="Attendance %" value="82">
+  <input id="marks" type="number" placeholder="Marks %" value="74">
+  <button onclick="checkElig()">Check Eligibility</button>
+  <script>
+    function checkElig() {
+      const age = +document.getElementById('age').value;
+      const att = +document.getElementById('att').value;
+      const marks = +document.getElementById('marks').value;
+      const eligible = age >= 17 && att >= 75 && marks >= 50;
+      alert(eligible ? 'Eligible for exam/admission.' : 'Not eligible under current criteria.');
+    }
+  </script>
+</body>
+</html>

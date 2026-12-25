@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Practical 16 - Grade Calculator</title></head>
+<body>
+  <h2>Marks Calculator</h2>
+  <input id="m1" type="number" placeholder="Sub 1" value="80">
+  <input id="m2" type="number" placeholder="Sub 2" value="85">
+  <input id="m3" type="number" placeholder="Sub 3" value="90">
+  <button onclick="calc()">Calculate</button>
+  <p id="res"></p>
+  <script>
+    function calc() {
+      const s1 = Number(m1.value) || 0, s2 = Number(m2.value) || 0, s3 = Number(m3.value) || 0;
+      const total = s1 + s2 + s3, pct = total / 3;
+      const grade = pct >= 85 ? 'A+' : pct >= 70 ? 'A' : pct >= 55 ? 'B' : 'C';
+      res.textContent = `Total: ${total}/300 | %: ${pct.toFixed(2)}% | Grade: ${grade}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Practical 18 - Subject Explorer</title></head>
+<body>
+  <select id="subjSelect" onchange="showInfo()">
+    <option value="">-- Select Subject --</option>
+    <option value="0">HTML5 &amp; Semantics</option>
+    <option value="1">CSS3 &amp; Bootstrap</option>
+    <option value="2">JavaScript &amp; DOM</option>
+  </select>
+  <p id="info"></p>
+  <script>
+    const infoList = [
+      'Covers semantic tags, forms, multimedia, and accessibility.',
+      'Covers box model, flexbox/grid, responsive breakpoints, and animations.',
+      'Covers variables, loops, events, validation, and browser storage.'
+    ];
+    function showInfo() {
+      const idx = document.getElementById('subjSelect').value;
+      document.getElementById('info').textContent = idx === '' ? '' : infoList[idx];
+    }
+  </script>
+</body>
+</html>

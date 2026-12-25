@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Practical 19 - Validation</title></head>
+<body>
+  <form onsubmit="return validateForm(event)">
+    <input id="name" placeholder="Name"><br>
+    <input id="email" placeholder="Email"><br>
+    <input id="pwd" type="password" placeholder="Password (min 6)"><br>
+    <select id="gender"><option value="">Gender</option><option>Male</option><option>Female</option><option>Other</option></select><br>
+    <button type="submit">Register</button>
+  </form>
+  <p id="msg"></p>
+  <script>
+    function validateForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const pwd = document.getElementById('pwd').value;
+      const gender = document.getElementById('gender').value;
+      const msg = document.getElementById('msg');
+      if (!name || !email.includes('@') || pwd.length < 6 || !gender) {
+        msg.style.color = 'red'; msg.textContent = 'Please fill all fields validly (password >= 6 chars).';
+        return false;
+      }
+      msg.style.color = 'green'; msg.textContent = 'Validation passed! Ready to submit.';
+      return true;
+    }
+  </script>
+</body>
+</html>
